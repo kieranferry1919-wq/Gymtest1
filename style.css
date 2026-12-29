@@ -379,3 +379,14 @@ a { color: inherit; text-decoration: none; }
   .hero-stats { gap: 26px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
+
+/* ===== Checkout ===== */
+button.btn { font: inherit; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.checkout-msg { margin-top: 28px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.checkout-msg.is-error { color: var(--accent-2); }
+
+.checkout-result { min-height: 100vh; display: flex; align-items: center; }
+.checkout-result-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; max-width: 560px; }
+.checkout-result-inner h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 900; text-wrap: balance; }
+.checkout-result-inner p { color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }

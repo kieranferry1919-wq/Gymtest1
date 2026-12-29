@@ -23,6 +23,44 @@ window.addEventListener("scroll", () => {
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Stripe Checkout for membership plans
+const checkoutMsg = document.getElementById("checkoutMsg");
+const planButtons = document.querySelectorAll("[data-plan]");
+
+planButtons.forEach((button) => {
+  button.addEventListener("click", async () => {
+    const label = button.textContent;
+    planButtons.forEach((b) => (b.disabled = true));
+    button.textContent = "Redirecting…";
+    checkoutMsg.classList.remove("is-error");
+
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planId: button.dataset.plan }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || "Checkout failed");
+
+      // Stripe Checkout can't render inside an iframe (e.g. an embedded preview).
+      if (window.self !== window.top) {
+        window.open(data.url, "_blank", "noopener");
+        button.textContent = label;
+        planButtons.forEach((b) => (b.disabled = false));
+        checkoutMsg.textContent = "Checkout opened in a new tab.";
+      } else {
+        window.location.href = data.url;
+      }
+    } catch (error) {
+      button.textContent = label;
+      planButtons.forEach((b) => (b.disabled = false));
+      checkoutMsg.classList.add("is-error");
+      checkoutMsg.textContent = error.message || "Could not start checkout. Please try again.";
+    }
+  });
+});
+
 // Trial form (demo handler)
 const form = document.getElementById("trialForm");
 const msg = document.getElementById("formMsg");

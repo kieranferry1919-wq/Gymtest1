@@ -20,6 +20,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="style.css" />
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <!-- ===== Header / Nav ===== -->
@@ -181,7 +183,7 @@
             <li>Locker &amp; showers</li>
             <li>Free Wi-Fi lounge</li>
           </ul>
-          <a href="#contact" class="btn btn-ghost">Get Pass</a>
+          <button type="button" class="btn btn-ghost" data-plan="day-pass">Get Pass</button>
         </article>
         <article class="plan plan-featured">
           <span class="ribbon">Most Popular</span>
@@ -193,7 +195,7 @@
             <li>1 free PT session</li>
             <li>App tracking</li>
           </ul>
-          <a href="#contact" class="btn btn-accent">Join Monthly</a>
+          <button type="button" class="btn btn-accent" data-plan="monthly">Join Monthly</button>
         </article>
         <article class="plan">
           <h3>Annual</h3>
@@ -204,9 +206,10 @@
             <li>Guest passes (4/yr)</li>
             <li>Priority booking</li>
           </ul>
-          <a href="#contact" class="btn btn-ghost">Go Annual</a>
+          <button type="button" class="btn btn-ghost" data-plan="annual">Go Annual</button>
         </article>
       </div>
+      <p class="checkout-msg" id="checkoutMsg" role="status" aria-live="polite">Secure payments by Stripe. Memberships renew automatically and can be cancelled anytime.</p>
     </div>
   </section>
 
